@@ -14,7 +14,7 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate:dev": "prisma migrate dev",
     "prisma:migrate:deploy": "prisma migrate deploy",
-    "prisma:seed": "prisma db seed",
+    "prisma:seed": "node --require dotenv/config prisma/seed.mjs",
     "test": "jest --runInBand --passWithNoTests",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage --passWithNoTests",
@@ -55,9 +55,6 @@
     "sanitize-html": "^2.18.1",
     "sharp": "^0.35.5",
     "zod": "4.6.7"
-  },
-  "prisma": {
-    "seed": "node prisma/seed.mjs"
   },
   "devDependencies": {
     "@babel/plugin-transform-export-namespace-from": "^7.27.1",
