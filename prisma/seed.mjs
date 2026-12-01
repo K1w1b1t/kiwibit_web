@@ -1,11 +1,12 @@
 import prismaClient from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
+import { env } from 'prisma/config';
 import { Pool } from 'pg';
 import bcrypt from 'bcryptjs';
 
 const { PrismaClient } = prismaClient;
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+const pool = new Pool({ connectionString: env('DATABASE_URL') });
 const prisma = new PrismaClient({ adapter: new PrismaPg(pool) });
 
 // `SEED_ADMIN_PASSWORD` is accepted as an alias because that is the name

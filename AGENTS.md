@@ -562,6 +562,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - The panel manages linked accounts from members; `/admin/account` provides access to the signed-in account, including an unlinked administrator.
 - Deleting a member deletes its linked account atomically, while posts retain a nullable author. Preserve self-deletion and last-admin guards.
 - Inventory unlinked accounts in each target environment before release; do not create public member profiles automatically.
+- Deployments and database migrations must never create administrator accounts or reset their passwords. Run demo seeds only through the explicit local development command.
 
 ## 15. MCP OAuth boundaries
 

@@ -79,7 +79,7 @@ Regra de manutencao:
 
 ## Migrations (Prisma + Supabase)
 
-Esta base usa Prisma para modelagem e `supabase/migrations` como fonte SQL versionada para deploy.
+Esta base usa Prisma para modelagem e `prisma/migrations` como fonte SQL versionada para deploy.
 
 Como funciona no dia a dia:
 
@@ -99,9 +99,7 @@ npm run db:up
 npm run prisma:migrate:dev -- --name <nome-da-migration>
 ```
 
-5. Copie o SQL gerado de `prisma/migrations/<timestamp>_<nome>/migration.sql` para `supabase/migrations/<timestamp>_<nome>.sql`.
-
-6. Se precisar de dados iniciais de desenvolvimento:
+5. Para carregar dados de demonstração no banco local, execute:
 
 ```bash
 npm run prisma:seed
@@ -117,15 +115,9 @@ Como manter bem:
 
 Automacao de deploy de migrations:
 
-- O workflow `supabase-migrations.yml` aplica SQL automaticamente em merge para:
-  - `release` (ambiente release)
-  - `main` (ambiente producao)
-- O workflow usa controle de historico em tabela de migrations para nao reaplicar arquivos ja executados.
-
-Segredos necessarios no GitHub:
-
-- `SUPABASE_DB_URL_RELEASE`: string de conexao Postgres do projeto Supabase de release.
-- `SUPABASE_DB_URL_PROD`: string de conexao Postgres do projeto Supabase de producao.
+- O workflow `supabase-migrations.yml` usa `prisma migrate deploy` após merges em `release` (ambiente `Preview`) e `main` (ambiente `Production`).
+- Cada ambiente do GitHub usa o secret `SUPABASE_DB_URL` com a conexão ao banco correspondente.
+- O deploy gerencia a estrutura do banco. A criação da conta administrativa de demonstração faz parte do seed local.
 
 Padrao adotado:
 
